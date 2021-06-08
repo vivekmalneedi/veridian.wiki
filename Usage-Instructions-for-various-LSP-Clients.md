@@ -26,8 +26,8 @@ In `coc-settings.json`:
 In your vim config, usually `init.vim`:
 ```vim
 lua <<EOF
-local util = require 'nvim_lsp/util'
-local nvim_lsp = require'nvim_lsp'
+local util = require 'lspconfig/util'
+local nvim_lsp = require'lspconfig'
 local root_pattern = util.root_pattern("veridian.yml", ".git")
 local configs = require'nvim_lsp/configs'
     configs.veridian = {
