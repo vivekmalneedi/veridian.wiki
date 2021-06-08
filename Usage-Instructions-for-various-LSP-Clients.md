@@ -22,7 +22,6 @@ In `coc-settings.json`:
 ```
 
 ### [Neovim Built-In LSP Client](https://neovim.io/doc/user/lsp.html)
-I recommend installing the [completion-nvim](https://github.com/nvim-lua/completion-nvim) plugin for a slightly nicer completion experience.
 
 In your vim config, usually `init.vim`:
 ```vim
@@ -43,32 +42,6 @@ local configs = require'nvim_lsp/configs'
         settings = {};
       };
     }
--- if using the completion-nvim plugin
-nvim_lsp.veridian.setup{on_attach=require'completion'.on_attach} 
+nvim_lsp.veridian.setup{} 
 EOF
-
-" format on save
-autocmd BufWritePre *.sv lua vim.lsp.buf.formatting_sync(nil, 1000)
-autocmd BufWritePre *.v lua vim.lsp.buf.formatting_sync(nil, 1000)
-
-nnoremap <silent> <c-]> <cmd>lua vim.lsp.buf.definition()<CR>
-nnoremap <silent> K     <cmd>lua vim.lsp.buf.hover()<CR>
-nnoremap <silent> gD    <cmd>lua vim.lsp.buf.implementation()<CR>
-nnoremap <silent> <c-k> <cmd>lua vim.lsp.buf.signature_help()<CR>
-nnoremap <silent> 1gD   <cmd>lua vim.lsp.buf.type_definition()<CR>
-nnoremap <silent> gr    <cmd>lua vim.lsp.buf.references()<CR>
-nnoremap <silent> g0    <cmd>lua vim.lsp.buf.document_symbol()<CR>
-nnoremap <silent> gW    <cmd>lua vim.lsp.buf.workspace_symbol()<CR>
-nnoremap <silent> gd    <cmd>lua vim.lsp.buf.declaration()<CR>
-
-" The following settings are recommended by completion-nvim
-" Use <Tab> and <S-Tab> to navigate through popup menu
-inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
-inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-
-" Set completeopt to have a better completion experience
-set completeopt=menuone,noinsert,noselect
-
-" Avoid showing message extra message when using completion
-set shortmess+=c
 ```
